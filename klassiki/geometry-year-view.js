@@ -143,8 +143,9 @@ function show(message=''){
   const explanation=extra&&proofLessons.has(current+1)?
    '<details class="question"><summary>Почему это верно</summary><p>'+esc(rule)+'</p></details>':
    core&&!enriched?'<details class="question"><summary>Подробнее о правиле</summary><p>'+esc(rule)+'</p></details>':'';
-  const theory=expanded?'<p><strong>Цель урока.</strong> '+esc(expanded.goal)+'</p><h3>Как это работает</h3>'+
-    expanded.theory.map(paragraph=>'<p>'+esc(paragraph)+'</p>').join(''):extra?'':'<p>'+esc(core||rule)+'</p>';
+  const theory=expanded?'<p><strong>Цель урока.</strong> '+esc(expanded.goal)+'</p><section aria-labelledby="geometry-theory">'+
+    '<h3 id="geometry-theory">Теория</h3>'+expanded.theory.map(([heading,paragraph])=>
+    '<h4>'+esc(heading)+'</h4><p>'+esc(paragraph)+'</p>').join('')+'</section>':extra?'':'<p>'+esc(core||rule)+'</p>';
   const practice=expanded?renderPractice(expanded):extra;
   const textbook=chapter===undefined?'':'<p><button onclick="geometryYearChapter('+chapter+')">Подробная глава</button></p>';
   const sources=videoLink+materials+textbook;
