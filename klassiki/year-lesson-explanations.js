@@ -1582,12 +1582,19 @@ window.KlassikiYearExplanations = {
   }
 };
 
+window.klassikiRenderLessonTheory=function(theory){
+ if(typeof theory==='string')return '<h3>Как это работает</h3><p>'+esc(theory)+'</p>';
+ return '<section aria-labelledby="lesson-theory"><h3 id="lesson-theory">Теория</h3>'+
+  theory.map(([heading,paragraph])=>'<h4>'+esc(heading)+'</h4><p>'+esc(paragraph)+'</p>').join('')+
+  '</section>';
+};
+
 /* Разборы открываются по запросу ученика. Существующее задание остаётся отдельной проверкой. */
 window.klassikiRenderYearExplanation=function(subjectId,lessonNumber){
  const entry=window.KlassikiYearExplanations[subjectId]?.[lessonNumber];
  if(!entry)return '';
  const [goal,theory,[prompt,...steps],exercises]=entry;
- return '<section><p><strong>Цель урока.</strong> '+esc(goal)+'</p><h3>Как это работает</h3><p>'+esc(theory)+'</p>'+
+ return '<section><p><strong>Цель урока.</strong> '+esc(goal)+'</p>'+window.klassikiRenderLessonTheory(theory)+
   '<h3>Разобранный пример</h3><p>'+esc(prompt)+'</p><details class="question"><summary>Разбор по шагам</summary><ol>'+
   steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></details>'+
   '<h3>Самостоятельная практика</h3><ol>'+exercises.map(([task,solution])=>

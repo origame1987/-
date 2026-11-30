@@ -89,6 +89,14 @@ const year=ctx.window.KlassikiGeometryYear;
 assert.equal(year.length,4);
 const titles=new Set();
 const depthTasks=new Set();
+function assertTheory(theory){
+ const theorySection=app.innerHTML.match(/<section aria-labelledby="lesson-theory">(.+?)<\/section>/)?.[1];
+ assert.ok(theorySection&&app.innerHTML.indexOf(theorySection)<app.innerHTML.indexOf('<h3>Разобранный пример</h3>'));
+ for(const [heading,paragraph] of theory){
+  assert.ok(heading.trim()&&paragraph.trim());
+  assert.ok(theorySection.includes('<h4>'+ctx.esc(heading)+'</h4><p>'+ctx.esc(paragraph)+'</p>'));
+ }
+}
 year.forEach((lessons,term)=>{
  assert.equal(lessons.length,17);
  ctx.window.geometryYearTerm(term);
@@ -106,16 +114,13 @@ year.forEach((lessons,term)=>{
   assert.equal((app.innerHTML.match(/<summary>Проверить решение<\/summary>/g)||[]).length,2);
   assert.match(app.innerHTML,/<details class="question"><summary>Разбор по шагам<\/summary><ol><li>.+?<\/li><li>.+?<\/li><\/ol>/);
   if((term===0&&[1,2,6,7,9,10,13,15,16].includes(i))||(term===1&&([0,5].includes(i)||i>=14))||(term===2&&[0,1,8,9,11,12,15].includes(i))||(term===3&&[0,1,4,5].includes(i)))assert.match(app.innerHTML,/<svg[^>]+role="img" aria-label="[^"]+"/);
+  const number=17*term+i+1;
+  const theory=term===0?ctx.window.KlassikiGeometryQuarter1Explanations[number].theory:
+   ctx.window.KlassikiYearExplanations[1][number][1];
+  assert.equal(theory.length,term===0?3:2);
+  assertTheory(theory);
   if(term===0){
-   const {theory,depth}=ctx.window.KlassikiGeometryQuarter1Explanations[i+1];
-   assert.equal(theory.length,3);
-   const theorySection=app.innerHTML.match(/<section aria-labelledby="geometry-theory">(.+?)<\/section>/)?.[1];
-   assert.ok(theorySection&&app.innerHTML.indexOf(theorySection)<app.innerHTML.indexOf('<h3>Разобранный пример</h3>'));
-   for(const [heading,paragraph] of theory){
-    assert.ok(heading.trim()&&paragraph.trim());
-    assert.ok(theorySection.includes('<h4>'+ctx.esc(heading)+'</h4><p>'+ctx.esc(paragraph)+'</p>'));
-   }
-   const {strategy,mistake,task,hint,steps}=depth;
+   const {strategy,mistake,task,hint,steps}=ctx.window.KlassikiGeometryQuarter1Explanations[number].depth;
    assert.ok(!depthTasks.has(task));
    depthTasks.add(task);
    assert.equal(steps.length,2);
