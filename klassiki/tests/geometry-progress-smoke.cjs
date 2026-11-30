@@ -547,7 +547,11 @@ for(const [subjectId,namespace] of ['algebra',null,'russian','literature','histo
   assert.ok(steps.length>=2,namespace+' worked example needs two steps');
   assert.equal(exercises.length,2);
   assert.notEqual(exercises[0][0],exercises[1][0]);
-  for(const text of [goal,theory,prompt,...steps,...exercises.flat()]){
+  if(namespace==='algebra'){
+   assert.equal(theory.length,2);
+   assertTheory(theory);
+  }else assert.ok(typeof theory==='string'&&theory.trim()&&app.innerHTML.includes(ctx.esc(theory)));
+  for(const text of [goal,prompt,...steps,...exercises.flat()]){
    assert.ok(text.trim()&&app.innerHTML.includes(ctx.esc(text)),namespace+': '+text);
   }
   assert.equal((app.innerHTML.match(/<summary>Проверить решение<\/summary>/g)||[]).length,2);
