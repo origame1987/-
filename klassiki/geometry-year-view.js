@@ -25,6 +25,11 @@ const quarterDiagrams={
   '<path d="M15 85H305" stroke="currentColor" stroke-width="2"/><path d="M105 85H260" stroke="#235bb4" stroke-width="5"/>'+
   '<g fill="currentColor"><circle cx="48" cy="85" r="4"/><circle cx="105" cy="85" r="4"/><circle cx="180" cy="85" r="4"/><circle cx="260" cy="85" r="4"/>'+
   '<g font-size="17" text-anchor="middle"><text x="48" y="115">P</text><text x="105" y="115">A</text><text x="180" y="115">M</text><text x="260" y="115">B</text></g></g>'),
+ 3:()=>diagram('На прямой точки A, O, B, D. Лучи OB и OD совпадают. Точка C вне прямой.',
+  '<path d="M20 108H300 M92 108L156 35L166 24 M154 28L166 24L164 36" fill="none" stroke="currentColor" stroke-width="2"/>'+
+  '<path d="M92 108H289 M279 102L289 108L279 114" fill="none" stroke="#235bb4" stroke-width="2"/>'+
+  '<g fill="currentColor"><circle cx="40" cy="108" r="3"/><circle cx="92" cy="108" r="3"/><circle cx="181" cy="108" r="3"/><circle cx="251" cy="108" r="3"/><circle cx="156" cy="35" r="3"/>'+
+  '<g font-size="17" text-anchor="middle"><text x="40" y="134">A</text><text x="92" y="134">O</text><text x="181" y="134">B</text><text x="251" y="134">D</text><text x="143" y="34">C</text></g></g>'),
  7:()=>diagram('Луч OC разделяет развёрнутый угол AOB на два смежных угла.',
   '<path d="M23 113H296 M160 113L230 24" fill="none" stroke="currentColor" stroke-width="2"/>'+
   '<path d="M128 113A32 32 0 0 1 180 88 M186 80A42 42 0 0 1 202 113" fill="none" stroke="#235bb4" stroke-width="2"/>'+
@@ -33,6 +38,22 @@ const quarterDiagrams={
   '<path d="M25 78H295 M255 18L65 138" fill="none" stroke="currentColor" stroke-width="2"/>'+
   '<path d="M120 78A40 40 0 0 1 194 57 M200 78A40 40 0 0 1 126 99" fill="none" stroke="#235bb4" stroke-width="2"/>'+
   '<g fill="currentColor" font-size="17"><text x="25" y="70">A</text><text x="283" y="70">B</text><text x="264" y="26">C</text><text x="49" y="141">D</text><text x="151" y="102">O</text></g>'),
+ 10:()=>diagram('Чертёж дополнительной задачи. Лучи в порядке OA, OD, OC, OE, OB. OD и OE — биссектрисы двух частей развёрнутого угла.',
+  '<path d="M22 117H298 M160 117L194 23" fill="none" stroke="currentColor" stroke-width="2"/>'+
+  '<path d="M160 117L105 38 M160 117L249 55" fill="none" stroke="#235bb4" stroke-width="2"/>'+
+  '<g fill="currentColor" font-size="17" text-anchor="middle"><text x="23" y="140">A</text><text x="298" y="140">B</text><text x="197" y="19">C</text><text x="98" y="34">D</text><text x="257" y="52">E</text><text x="160" y="140">O</text></g>'),
+ 11:()=>diagram('На отрезке AB точки A, M, N, B идут слева направо. AM вдвое длиннее MN, а MN и NB равны.',
+  '<path d="M28 81H292" stroke="currentColor" stroke-width="2"/><path d="M193 73V89 M259 73V89" stroke="#235bb4" stroke-width="2"/>'+
+  '<g fill="currentColor"><circle cx="28" cy="81" r="3"/><circle cx="160" cy="81" r="3"/><circle cx="226" cy="81" r="3"/><circle cx="292" cy="81" r="3"/>'+
+  '<g font-size="17" text-anchor="middle"><text x="28" y="107">A</text><text x="160" y="107">M</text><text x="226" y="107">N</text><text x="292" y="107">B</text></g></g>'),
+ 14:()=>diagram('Треугольник ABC. Синим выделена сторона AC, лежащая напротив вершины B.',
+  '<path d="M47 122L153 29L274 122Z" fill="none" stroke="currentColor" stroke-width="2"/>'+
+  '<path d="M47 122L274 122" stroke="#235bb4" stroke-width="4"/>'+
+  '<g fill="currentColor" font-size="17" text-anchor="middle"><text x="47" y="145">A</text><text x="153" y="22">B</text><text x="274" y="145">C</text></g>'),
+ 16:()=>diagram('Прямые AC и BD пересекаются в O. Одинаковыми штрихами отмечены AO и OC, двойными — BO и OD.',
+  '<path d="M43 37L277 123 M67 126L253 34 M43 37L67 126 M277 123L253 34" fill="none" stroke="currentColor" stroke-width="2"/>'+
+  '<path d="M98 69l7-21 M215 112l7-21 M108 91l9 18 M113 88l9 18 M201 45l9 18 M206 42l9 18" fill="none" stroke="#235bb4" stroke-width="2"/>'+
+  '<g fill="currentColor" font-size="17" text-anchor="middle"><text x="37" y="31">A</text><text x="64" y="147">B</text><text x="282" y="145">C</text><text x="255" y="28">D</text><text x="160" y="104">O</text></g>'),
  17:()=>diagram('В треугольнике ABC отрезок AH — высота. H лежит на продолжении стороны BC за B.',
   '<path d="M72 22L138 122H273Z M28 122H138" fill="none" stroke="currentColor" stroke-width="2"/>'+
   '<path d="M72 22V122 M72 106H88V122" fill="none" stroke="#235bb4" stroke-width="2"/>'+
@@ -85,6 +106,7 @@ const quarterDiagrams={
   '<g fill="currentColor" font-size="16" text-anchor="middle"><text x="65" y="102">A</text><text x="180" y="102">B</text><text x="109" y="17">C</text><text x="109" y="154">C′</text></g>')
 };
 const proofLessons=new Set([35,38,46,47,51]);
+const depthDiagrams=new Set([3,10]);
 function renderPractice({example,practice,check}){
  const [prompt,steps]=example;
  return '<h3>Разобранный пример</h3><p>'+esc(prompt)+'</p>'+
@@ -92,6 +114,15 @@ function renderPractice({example,practice,check}){
   '<h3>Самостоятельная практика</h3><ol>'+practice.map(([task,solution])=>'<li><p>'+esc(task)+'</p>'+
    '<details class="question"><summary>Проверить решение</summary><p>'+esc(solution)+'</p></details></li>').join('')+'</ol>'+
   '<p><strong>Проверь себя.</strong> '+esc(check)+'</p>';
+}
+function renderDepth({strategy,mistake,task,hint,steps},visual){
+ return '<details class="question"><summary>Разобраться подробнее и решить ещё одну задачу</summary>'+
+  '<h3>Как подойти к задаче</h3><p>'+esc(strategy)+'</p>'+
+  '<h3>Частая ошибка</h3><p>'+esc(mistake)+'</p>'+
+  '<h3>Дополнительная задача</h3><p>'+esc(task)+'</p>'+visual+
+  '<details class="question"><summary>Подсказка к дополнительной задаче</summary><p>'+esc(hint)+'</p></details>'+
+  '<details class="question"><summary>Решение дополнительной задачи</summary><ol>'+
+  steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></details></details>';
 }
 function show(message=''){
  navHtml();
@@ -108,6 +139,7 @@ function show(message=''){
   const enriched=expanded||extra;
   const control=[12,30,41,59,67].includes(current+1);
   const visual=quarterDiagrams[current+1]?.()||(current>=31&&current<=41?parallel():current===43?triangle():'');
+  const depthVisual=depthDiagrams.has(current+1)?visual:'';
   const explanation=extra&&proofLessons.has(current+1)?
    '<details class="question"><summary>Почему это верно</summary><p>'+esc(rule)+'</p></details>':
    core&&!enriched?'<details class="question"><summary>Подробнее о правиле</summary><p>'+esc(rule)+'</p></details>':'';
@@ -118,12 +150,12 @@ function show(message=''){
   const sources=videoLink+materials+textbook;
   app.innerHTML='<article class="panel'+(enriched?' lesson':'')+'"><button onclick="geometryYearTerm('+term+')">К занятиям четверти</button>'+
    '<p>Занятие '+(current+1)+' из '+lessons.length+'</p><h2>'+esc(title)+'</h2>'+
-   theory+visual+
+   theory+(depthVisual?'':visual)+
    (enriched?'':videoLink+materials)+
    (!enriched&&example?'<h3>Пример</h3><p>'+esc(example)+'</p>':'')+
    (control?'':practice)+
    '<h3>Задание</h3><p>'+esc(task)+'</p><details class="question"><summary>Открыть разбор</summary><p>'+esc(solution)+'</p></details>'+
-   (control?practice:'')+explanation+
+   (control?practice:'')+explanation+(expanded?.depth?renderDepth(expanded.depth,depthVisual):'')+
    (enriched&&sources?'<h3>Если хочешь разобраться подробнее</h3>'+sources:textbook)+
    '<div class="toolbar"><button onclick="geometryYearToggle()" aria-pressed="'+completed(current)+'">'+(completed(current)?'Выполнено':'Отметить выполненным')+'</button>'+
    (current+1<lessons.length?'<button class="primary" onclick="geometryYearOpen('+(current+1)+')">Следующее занятие</button>':'<button class="primary" onclick="geometryYearTerm('+term+')">К занятиям четверти</button>')+

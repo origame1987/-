@@ -88,6 +88,7 @@ for(const name of ['geometry-year-data.js','geometry-year-videos.js','geometry-q
 const year=ctx.window.KlassikiGeometryYear;
 assert.equal(year.length,4);
 const titles=new Set();
+const depthTasks=new Set();
 year.forEach((lessons,term)=>{
  assert.equal(lessons.length,17);
  ctx.window.geometryYearTerm(term);
@@ -104,10 +105,22 @@ year.forEach((lessons,term)=>{
   assert.match(app.innerHTML,/Цель урока.*Как это работает.*Разобранный пример.*Самостоятельная практика/);
   assert.equal((app.innerHTML.match(/<summary>Проверить решение<\/summary>/g)||[]).length,2);
   assert.match(app.innerHTML,/<details class="question"><summary>Разбор по шагам<\/summary><ol><li>.+?<\/li><li>.+?<\/li><\/ol>/);
-  if((term===0&&[1,6,7,16].includes(i))||(term===1&&([0,5].includes(i)||i>=14))||(term===2&&[0,1,8,9,11,12,15].includes(i))||(term===3&&[0,1,4,5].includes(i)))assert.match(app.innerHTML,/<svg[^>]+role="img" aria-label="[^"]+"/);
+  if((term===0&&[1,2,6,7,9,10,13,15,16].includes(i))||(term===1&&([0,5].includes(i)||i>=14))||(term===2&&[0,1,8,9,11,12,15].includes(i))||(term===3&&[0,1,4,5].includes(i)))assert.match(app.innerHTML,/<svg[^>]+role="img" aria-label="[^"]+"/);
+  if(term===0){
+   const {strategy,mistake,task,hint,steps}=ctx.window.KlassikiGeometryQuarter1Explanations[i+1].depth;
+   assert.ok(!depthTasks.has(task));
+   depthTasks.add(task);
+   assert.equal(steps.length,2);
+   for(const text of [strategy,mistake,task,hint,...steps])assert.ok(text.trim()&&app.innerHTML.includes(ctx.esc(text)));
+   assert.match(app.innerHTML,/<details class="question"><summary>Разобраться подробнее и решить ещё одну задачу<\/summary>/);
+   assert.match(app.innerHTML,/<details class="question"><summary>Подсказка к дополнительной задаче<\/summary>/);
+   assert.match(app.innerHTML,/<details class="question"><summary>Решение дополнительной задачи<\/summary><ol>/);
+   if(i===11)assert.ok(app.innerHTML.indexOf('<h3>Задание</h3>')<app.innerHTML.indexOf('<h3>Дополнительная задача</h3>'));
+  }else assert.doesNotMatch(app.innerHTML,/Подсказка к дополнительной задаче/);
   if((term===0&&i===11)||(term===1&&i===12)||(term===2&&i===6)||(term===3&&[7,15].includes(i)))assert.ok(app.innerHTML.indexOf('<h3>Задание</h3>')<app.innerHTML.indexOf('<h3>Разобранный пример</h3>'));
  });
 });
+assert.equal(depthTasks.size,17);
 assert.doesNotMatch(app.innerHTML,/Следующее занятие/);
 ctx.window.geometryYearToggle();
 ctx.progress=JSON.parse(localStorage.getItem('main-progress-fixture'));
