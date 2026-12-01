@@ -547,7 +547,7 @@ for(const [subjectId,namespace] of ['algebra',null,'russian','literature','histo
   assert.ok(steps.length>=2,namespace+' worked example needs two steps');
   assert.equal(exercises.length,2);
   assert.notEqual(exercises[0][0],exercises[1][0]);
-  if(namespace==='algebra'||namespace==='physics'||namespace==='informatics'||namespace==='biology'||namespace==='geography'||namespace==='english'){
+  if(namespace==='algebra'||namespace==='physics'||namespace==='informatics'||namespace==='biology'||namespace==='geography'||namespace==='english'||namespace==='russian'){
    assert.equal(theory.length,2);
    assertTheory(theory);
   }else assert.ok(typeof theory==='string'&&theory.trim()&&app.innerHTML.includes(ctx.esc(theory)));
